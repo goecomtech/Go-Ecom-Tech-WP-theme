@@ -177,7 +177,7 @@ add_action( 'wp_footer', function() {
     if ( ! $product instanceof WC_Product ) {
         $product = wc_get_product( get_queried_object_id() );
     }
-    if ( ! $product || ! $product->is_type( 'simple' ) || ! $product->is_purchasable() || ! $product->is_in_stock() ) return;
+    if ( ! $product || ! in_array( $product->get_type(), array( 'simple', 'variable' ), true ) || ! $product->is_purchasable() || ! $product->is_in_stock() ) return;
     ?>
     <div class="ge-sticky-buy ge-sticky-buy--single" aria-hidden="false">
         <div class="ge-sticky-buy__price"><?php echo $product->get_price_html(); ?></div>

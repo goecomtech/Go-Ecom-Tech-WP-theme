@@ -24,8 +24,20 @@
 .woocommerce div.product p.price ins,.woocommerce div.product span.price ins{color:var(--ge-primary)}
 .woocommerce-product-rating{display:flex;align-items:center;gap:10px}
 
-.woocommerce div.product form.cart{margin:8px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.woocommerce .quantity .qty{width:80px;height:46px;border:1px solid var(--ge-border);border-radius:10px;text-align:center;background:#fff}
+.woocommerce div.product form.cart{margin:10px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.woocommerce div.product form.cart .woocommerce-variation-add-to-cart{display:flex;gap:12px;flex-wrap:wrap;align-items:center;width:100%}
+.woocommerce .quantity .qty{width:80px;height:48px;border:1px solid var(--ge-border);border-radius:10px;text-align:center;background:#fff}
+.woocommerce div.product form.cart .quantity{float:none!important;margin:0!important}
+.woocommerce div.product form.cart .quantity.ge-qty-stepper{display:inline-flex;align-items:center;justify-content:space-between;width:124px;height:48px;border:1.5px solid var(--ge-border);border-radius:12px;background:#fff;overflow:hidden;padding:0 2px}
+.woocommerce div.product form.cart .quantity.ge-qty-stepper .qty{width:44px!important;height:44px!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;margin:0!important;font-weight:700;font-size:15px;color:var(--ge-navy);-moz-appearance:textfield;box-shadow:none!important}
+.woocommerce div.product form.cart .quantity.ge-qty-stepper .qty::-webkit-outer-spin-button,
+.woocommerce div.product form.cart .quantity.ge-qty-stepper .qty::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ge-qty-btn{width:38px;height:44px;border:0;background:transparent;color:var(--ge-navy);font-size:20px;font-weight:600;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;transition:background .15s,color .15s;padding:0;flex-shrink:0}
+.ge-qty-btn:hover,.ge-qty-btn:active{background:var(--ge-gray);color:var(--ge-primary)}
+html[data-theme="dark"] .woocommerce div.product form.cart .quantity.ge-qty-stepper{background:#111a2e;border-color:#26334d}
+html[data-theme="dark"] .woocommerce div.product form.cart .quantity.ge-qty-stepper .qty,
+html[data-theme="dark"] .ge-qty-btn{color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important}
+html[data-theme="dark"] .ge-qty-btn:hover{background:#1e293b}
 .woocommerce button.button,.woocommerce a.button,.woocommerce input.button,.woocommerce #respond input#submit{background:var(--ge-primary);color:#fff;border-radius:12px;padding:12px 22px;font-weight:600;font-family:var(--ge-font-head);border:none;font-size:15px;line-height:1;transition:background .15s}
 .woocommerce button.button:hover,.woocommerce a.button:hover,.woocommerce input.button:hover{background:var(--ge-primary-600);color:#fff}
 .woocommerce button.button.alt,.woocommerce a.button.alt{background:var(--ge-primary)}
@@ -86,7 +98,9 @@
 /* ===== Sticky buy ===== */
 .ge-sticky-buy{display:none}
 @media(max-width:767px){
-    .ge-sticky-buy{display:flex;position:fixed;bottom:96px;left:0;right:0;background:#fff;border-top:1px solid var(--ge-border);padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;z-index:55;box-shadow:0 -4px 14px rgba(15,23,42,.06);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+    body.single-product{padding-bottom:144px}
+    .ge-sticky-buy{display:flex;position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));left:10px;right:10px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border:1px solid var(--ge-border);border-radius:16px;padding:8px;align-items:center;justify-content:space-between;gap:10px;z-index:59;box-shadow:0 10px 28px -12px rgba(15,23,42,.28)}
+    html[data-theme="dark"] .ge-sticky-buy{background:rgba(17,24,39,.96);border-color:#26334d}
     .ge-sticky-buy__price{font-weight:700;color:var(--ge-navy);font-family:var(--ge-font-head);font-size:16px}
     .ge-sticky-buy__btn{padding:12px 22px}
     .ge-sticky-buy__btn--full{flex:1;width:100%}
@@ -317,19 +331,25 @@
     .ge-cart-actions-row{border:0!important;background:transparent!important}
     .ge-cart-actions-row .actions{display:flex!important;flex-direction:column;gap:10px;background:transparent!important;padding:0!important}
     .ge-coupon{float:none;display:grid;grid-template-columns:1fr;max-width:none}
-    .woocommerce div.product form.cart{display:grid;grid-template-columns:80px 1fr;gap:10px}
+    .woocommerce div.product form.cart,
+    .woocommerce div.product form.cart .woocommerce-variation-add-to-cart{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:stretch;width:100%}
     .woocommerce div.product form.cart .variations,.woocommerce div.product form.cart .single_variation_wrap{grid-column:1/-1;width:100%}
-    .woocommerce div.product form.cart .single_add_to_cart_button,.ge-single-order-now{grid-column:auto;min-height:46px;padding:12px 10px!important;font-size:14px!important}
+    .woocommerce div.product form.cart .quantity,
+    .woocommerce div.product form.cart .quantity.ge-qty-stepper{width:120px!important;max-width:100%;height:48px;margin:0!important;float:none!important}
+    .woocommerce div.product form.cart .single_add_to_cart_button{grid-column:auto;width:100%;margin:0!important;min-height:48px;padding:12px 14px!important;font-size:14px!important;border-radius:12px!important;display:inline-flex;align-items:center;justify-content:center}
+    .woocommerce div.product form.cart .ge-single-order-now{grid-column:1/-1;width:100%;margin:0!important;min-height:48px;padding:13px 16px!important;font-size:15px!important;border-radius:12px!important;display:inline-flex;align-items:center;justify-content:center}
     .woocommerce div.product div.images .flex-control-thumbs{grid-template-columns:repeat(4,1fr)}
-    .ge-sticky-buy{bottom:104px;left:10px;right:10px;border:1px solid var(--ge-border);border-radius:18px;padding:10px;box-shadow:0 12px 36px -20px rgba(15,23,42,.45)}
+    .ge-sticky-buy{bottom:calc(74px + env(safe-area-inset-bottom));left:10px;right:10px;border:1px solid var(--ge-border);border-radius:16px;padding:8px;box-shadow:0 10px 28px -12px rgba(15,23,42,.28)}
     .ge-sticky-buy__actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
     .ge-sticky-buy--single .ge-sticky-buy__actions{grid-template-columns:1fr}
     .ge-sticky-buy__price{display:none}
-    .ge-sticky-buy__btn{padding:12px 10px!important;font-size:13px!important;min-height:42px}
+    .ge-sticky-buy__btn{padding:13px 16px!important;font-size:15px!important;font-weight:700!important;min-height:46px;border-radius:12px!important;background:linear-gradient(135deg,var(--ge-primary),var(--ge-navy))!important;color:#fff!important;box-shadow:0 10px 22px -12px rgba(8,47,99,.5)}
 }
-@media(max-width:420px){
-    .woocommerce div.product form.cart{grid-template-columns:1fr}
-    .woocommerce .quantity .qty{width:100%}
+@media(max-width:340px){
+    .woocommerce div.product form.cart,
+    .woocommerce div.product form.cart .woocommerce-variation-add-to-cart{grid-template-columns:minmax(0,1fr)}
+    .woocommerce div.product form.cart .quantity,
+    .woocommerce div.product form.cart .quantity.ge-qty-stepper{width:100%!important}
     .woocommerce div.product form.cart .single_add_to_cart_button,.ge-single-order-now{width:100%}
     .ge-sticky-buy__actions{grid-template-columns:1fr}
 }
@@ -1686,12 +1706,18 @@ html[data-theme="dark"] .ge-checkout-hero .ge-btn-outline:hover{
 html[data-theme="dark"] .woocommerce .quantity .qty,
 html[data-theme="dark"] .woocommerce-cart .quantity .qty,
 html[data-theme="dark"] .woocommerce-cart table.shop_table .quantity input.qty,
-html[data-theme="dark"] .woocommerce div.product form.cart .quantity .qty{
+html[data-theme="dark"] .woocommerce div.product form.cart .quantity:not(.ge-qty-stepper) .qty{
   background:#ffffff !important;
   color:#0b1220 !important;
   border-color:#cbd5e1 !important;
   -webkit-text-fill-color:#0b1220 !important;
   caret-color:#0b1220 !important;
+}
+html[data-theme="dark"] .woocommerce div.product form.cart .quantity.ge-qty-stepper .qty{
+  background:transparent !important;
+  color:#f1f5f9 !important;
+  -webkit-text-fill-color:#f1f5f9 !important;
+  caret-color:#f1f5f9 !important;
 }
 html[data-theme="dark"] .woocommerce .quantity .qty::placeholder{color:#64748b !important}
 /* Number input spinners (the up/down arrows) — keep dark glyphs on white */

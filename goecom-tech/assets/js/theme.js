@@ -286,3 +286,51 @@
   document.addEventListener('wc_variation_form',init);
   if(window.jQuery) jQuery(document.body).on('wc_variation_form',init);
 })();
+
+/* ===== Single product quantity stepper (- / +) ===== */
+(function(){
+  function enhanceQty(wrap){
+    if(!wrap || wrap.dataset.geQtyReady === '1') return;
+    var input = wrap.querySelector('input.qty');
+    if(!input || input.type === 'hidden') return;
+    wrap.dataset.geQtyReady = '1';
+    wrap.classList.add('ge-qty-stepper');
+
+    var dec = document.createElement('button');
+    dec.type = 'button';
+    dec.className = 'ge-qty-btn ge-qty-btn--dec';
+    dec.setAttribute('aria-label', 'Decrease quantity');
+    dec.textContent = '−';
+
+    var inc = document.createElement('button');
+    inc.type = 'button';
+    inc.className = 'ge-qty-btn ge-qty-btn--inc';
+    inc.setAttribute('aria-label', 'Increase quantity');
+    inc.textContent = '+';
+
+    wrap.insertBefore(dec, input);
+    wrap.appendChild(inc);
+
+    function stepVal(dir){
+      var step = parseFloat(input.getAttribute('step')) || 1;
+      var min  = input.getAttribute('min');
+      var max  = input.getAttribute('max');
+      var minN = (min !== null && min !== '') ? parseFloat(min) : 1;
+      var maxN = (max !== null && max !== '') ? parseFloat(max) : Infinity;
+      var cur  = parseFloat(input.value);
+      if(isNaN(cur)) cur = minN;
+      var next = Math.max(minN, Math.min(maxN, cur + dir * step));
+      input.value = String(next);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    dec.addEventListener('click', function(){ stepVal(-1); });
+    inc.addEventListener('click', function(){ stepVal(1); });
+  }
+  function initQty(){
+    document.querySelectorAll('.woocommerce div.product form.cart .quantity').forEach(enhanceQty);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initQty); else initQty();
+  if(window.jQuery) jQuery(document.body).on('wc_variation_form found_variation',initQty);
+})();

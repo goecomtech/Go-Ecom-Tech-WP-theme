@@ -406,6 +406,12 @@
                     }
                 } else {
                     toast((res && res.data && res.data.message) || window.GoEcomCart.i18n.error, 'error');
+                    if (form && !variationId && form.classList.contains('variations_form')) {
+                        var varsEl = form.querySelector('.variations') || form;
+                        if (varsEl && typeof varsEl.scrollIntoView === 'function') {
+                            varsEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
                 }
             })
             .catch(function () { toast(window.GoEcomCart.i18n.error, 'error'); })
