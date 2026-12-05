@@ -279,6 +279,113 @@ add_action( 'woocommerce_after_add_to_cart_button', function() {
     echo '<button type="button" class="button ge-single-order-now" data-ge-order-now data-product-id="' . esc_attr( $product->get_id() ) . '" data-product-title="' . esc_attr( $product->get_name() ) . '" data-product-price="' . esc_attr( goecom_clean_price( $product ) ) . '" data-product-regular="' . esc_attr( goecom_regular_price( $product ) ) . '" data-product-image="' . esc_url( wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_thumbnail' ) ) . '">' . esc_html( goecom_get_order_now_text() ) . '</button>';
 } );
 
+/** Custom Single Product Extra CTA buttons (WhatsApp, Call, Messenger, etc.) below Order Now */
+function goecom_get_official_btn_palette( $icon ) {
+    $palettes = array(
+        'whatsapp'  => array( 'bg' => '#25D366', 'gradient' => 'linear-gradient(135deg,#25D366,#128C7E)', 'color' => '#ffffff', 'shadow' => 'rgba(37,211,102,.35)' ),
+        'phone'     => array( 'bg' => '#059669', 'gradient' => 'linear-gradient(135deg,#10B981,#047857)', 'color' => '#ffffff', 'shadow' => 'rgba(5,150,105,.35)' ),
+        'messenger' => array( 'bg' => '#0084FF', 'gradient' => 'linear-gradient(135deg,#00B2FF,#006AFF)', 'color' => '#ffffff', 'shadow' => 'rgba(0,132,255,.35)' ),
+        'telegram'  => array( 'bg' => '#26A5E4', 'gradient' => 'linear-gradient(135deg,#2AABEE,#229ED9)', 'color' => '#ffffff', 'shadow' => 'rgba(38,165,228,.35)' ),
+        'facebook'  => array( 'bg' => '#1877F2', 'gradient' => 'linear-gradient(135deg,#1877F2,#0C5DC7)', 'color' => '#ffffff', 'shadow' => 'rgba(24,119,242,.35)' ),
+        'instagram' => array( 'bg' => '#DD2A7B', 'gradient' => 'linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)', 'color' => '#ffffff', 'shadow' => 'rgba(221,42,123,.35)' ),
+        'mail'      => array( 'bg' => '#4F46E5', 'gradient' => 'linear-gradient(135deg,#6366F1,#4338CA)', 'color' => '#ffffff', 'shadow' => 'rgba(79,70,229,.35)' ),
+        'cart'      => array( 'bg' => '#0066FF', 'gradient' => 'linear-gradient(135deg,var(--ge-primary),var(--ge-primary-600))', 'color' => '#ffffff', 'shadow' => 'rgba(0,102,255,.30)' ),
+        'store'     => array( 'bg' => '#0F172A', 'gradient' => 'linear-gradient(135deg,#1E293B,#0F172A)', 'color' => '#ffffff', 'shadow' => 'rgba(15,23,42,.28)' ),
+        'tag'       => array( 'bg' => '#EA580C', 'gradient' => 'linear-gradient(135deg,#F97316,#C2410C)', 'color' => '#ffffff', 'shadow' => 'rgba(234,88,12,.32)' ),
+        'shield'    => array( 'bg' => '#0D9488', 'gradient' => 'linear-gradient(135deg,#14B8A6,#0F766E)', 'color' => '#ffffff', 'shadow' => 'rgba(13,148,136,.32)' ),
+    );
+    return isset( $palettes[ $icon ] ) ? $palettes[ $icon ] : array(
+        'bg'       => 'var(--ge-primary)',
+        'gradient' => 'var(--ge-primary)',
+        'color'    => '#ffffff',
+        'shadow'   => 'rgba(0,102,255,.28)',
+    );
+}
+
+add_action( 'woocommerce_after_add_to_cart_form', function() {
+    global $product;
+    if ( ! $product instanceof WC_Product ) return;
+
+    $buttons = array();
+    $allowed_protocols = array( 'http', 'https', 'tel', 'mailto', 'sms', 'whatsapp', 'viber' );
+
+    for ( $idx = 1; $idx <= 3; $idx++ ) {
+        $prefix = "goecom_single_extra_btn_{$idx}";
+        if ( ! get_theme_mod( "{$prefix}_show", false ) ) continue;
+
+        $label = trim( (string) get_theme_mod( "{$prefix}_text", '' ) );
+        $raw_url = trim( (string) get_theme_mod( "{$prefix}_url", '' ) );
+        if ( '' === $label || '' === $raw_url ) continue;
+
+        $resolved_url = strtr( $raw_url, array(
+            '{product}' => rawurlencode( $product->get_name() ),
+            '{price}'   => rawurlencode( goecom_clean_price( $product ) ),
+            '{url}'     => rawurlencode( get_permalink( $product->get_id() ) ),
+        ) );
+        $href = esc_url( $resolved_url, $allowed_protocols );
+        if ( '' === $href ) continue;
+
+        $icon        = sanitize_key( (string) get_theme_mod( "{$prefix}_icon", 1 === $idx ? 'whatsapp' : ( 2 === $idx ? 'phone' : 'messenger' ) ) );
+        $custom_icon = trim( (string) get_theme_mod( "{$prefix}_custom_icon", '' ) );
+        $color_mode  = (string) get_theme_mod( "{$prefix}_color_mode", 'official' );
+        $custom_bg   = (string) get_theme_mod( "{$prefix}_bg", '#25D366' );
+        $custom_fg   = (string) get_theme_mod( "{$prefix}_color", '#ffffff' );
+        $new_tab     = (bool) get_theme_mod( "{$prefix}_newtab", true );
+
+        if ( preg_match( '/^(tel|mailto|sms):/i', $href ) ) {
+            $new_tab = false;
+        }
+
+        $palette = goecom_get_official_btn_palette( $icon );
+        if ( 'custom' === $color_mode ) {
+            $bg     = $custom_bg ?: $palette['bg'];
+            $fg     = $custom_fg ?: '#ffffff';
+            $border = $bg;
+            $shadow = '0 10px 22px -14px rgba(15,23,42,.4)';
+        } elseif ( 'outline' === $color_mode ) {
+            $accent = $custom_bg ?: $palette['bg'];
+            $bg     = 'transparent';
+            $fg     = ( $custom_fg && '#ffffff' !== strtolower( $custom_fg ) ) ? $custom_fg : $accent;
+            $border = $accent;
+            $shadow = 'none';
+        } else {
+            $bg     = $palette['gradient'];
+            $fg     = $palette['color'];
+            $border = 'transparent';
+            $shadow = '0 10px 22px -12px ' . $palette['shadow'];
+        }
+
+        $buttons[] = array(
+            'label'       => $label,
+            'href'        => $href,
+            'icon'        => $icon,
+            'custom_icon' => $custom_icon,
+            'mode'        => $color_mode,
+            'style'       => sprintf( '--ge-eb-bg:%s;--ge-eb-fg:%s;--ge-eb-bd:%s;--ge-eb-sh:%s', $bg, $fg, $border, $shadow ),
+            'new_tab'     => $new_tab,
+        );
+    }
+
+    if ( empty( $buttons ) ) return;
+
+    echo '<div class="ge-single-extra-btns ge-single-extra-btns--count-' . count( $buttons ) . '">';
+    foreach ( $buttons as $b ) {
+        $target = $b['new_tab'] ? ' target="_blank" rel="noopener noreferrer"' : '';
+        echo '<a class="ge-extra-btn ge-extra-btn--' . esc_attr( $b['mode'] ) . ' ge-extra-btn--icon-' . esc_attr( $b['icon'] ) . '" href="' . $b['href'] . '" style="' . esc_attr( $b['style'] ) . '"' . $target . '>';
+        if ( $b['custom_icon'] ) {
+            echo '<span class="ge-extra-btn__ic ge-extra-btn__ic--img"><img src="' . esc_url( $b['custom_icon'] ) . '" alt="" loading="lazy" /></span>';
+        } elseif ( 'none' !== $b['icon'] && function_exists( 'goecom_extra_btn_icon' ) ) {
+            $svg = goecom_extra_btn_icon( $b['icon'], 20 );
+            if ( $svg ) {
+                echo '<span class="ge-extra-btn__ic" aria-hidden="true">' . $svg . '</span>';
+            }
+        }
+        echo '<span class="ge-extra-btn__txt">' . esc_html( $b['label'] ) . '</span>';
+        echo '</a>';
+    }
+    echo '</div>';
+}, 15 );
+
 /** Quick checkout modal markup — v1.7.4: native WooCommerce fields + WC shipping zones */
 add_action( 'wp_footer', function() {
     if ( ! function_exists( 'WC' ) ) return;

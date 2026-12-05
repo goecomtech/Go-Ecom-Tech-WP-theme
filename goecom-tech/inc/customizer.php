@@ -702,7 +702,171 @@ add_action( 'customize_register', function( $wp_customize ) {
             'stacked' => __( 'Separate lines (stacked)', 'goecom-tech' ),
         ),
     ) );
+
+    /* --- Custom Single Product Extra CTA Buttons (WhatsApp, Call, Messenger, etc.) --- */
+    $extra_icon_choices = array(
+        'whatsapp'  => __( 'WhatsApp', 'goecom-tech' ),
+        'phone'     => __( 'Phone / Call', 'goecom-tech' ),
+        'messenger' => __( 'Facebook Messenger', 'goecom-tech' ),
+        'telegram'  => __( 'Telegram', 'goecom-tech' ),
+        'facebook'  => __( 'Facebook', 'goecom-tech' ),
+        'instagram' => __( 'Instagram', 'goecom-tech' ),
+        'mail'      => __( 'Email', 'goecom-tech' ),
+        'cart'      => __( 'Shopping Cart', 'goecom-tech' ),
+        'store'     => __( 'Store', 'goecom-tech' ),
+        'tag'       => __( 'Tag / Offer', 'goecom-tech' ),
+        'shield'    => __( 'Shield', 'goecom-tech' ),
+        'link'      => __( 'External Link', 'goecom-tech' ),
+        'none'      => __( 'No Icon', 'goecom-tech' ),
+    );
+    $extra_color_modes = array(
+        'official' => __( 'Official brand color (Auto)', 'goecom-tech' ),
+        'custom'   => __( 'Custom solid color', 'goecom-tech' ),
+        'outline'  => __( 'Custom outline style', 'goecom-tech' ),
+    );
+    $slot_defaults = array(
+        1 => array( 'icon' => 'whatsapp', 'bg' => '#25D366', 'ph_text' => __( 'WhatsApp-এ অর্ডার করুন', 'goecom-tech' ), 'ph_url' => 'https://wa.me/8801XXXXXXXXX?text={product}%20{url}' ),
+        2 => array( 'icon' => 'phone',    'bg' => '#059669', 'ph_text' => __( 'কল করে অর্ডার করুন', 'goecom-tech' ),     'ph_url' => 'tel:+8801XXXXXXXXX' ),
+        3 => array( 'icon' => 'messenger','bg' => '#0084FF', 'ph_text' => __( 'মেসেঞ্জারে অর্ডার করুন', 'goecom-tech' ), 'ph_url' => 'https://m.me/yourpage' ),
+    );
+
+    foreach ( $slot_defaults as $idx => $def ) {
+        $prefix = "goecom_single_extra_btn_{$idx}";
+
+        $is_enabled = function() use ( $wp_customize, $prefix ) {
+            $setting = $wp_customize->get_setting( "{$prefix}_show" );
+            return $setting ? (bool) $setting->value() : false;
+        };
+        $is_custom_color = function() use ( $wp_customize, $prefix, $is_enabled ) {
+            if ( ! $is_enabled() ) return false;
+            $mode = $wp_customize->get_setting( "{$prefix}_color_mode" );
+            return $mode && 'official' !== $mode->value();
+        };
+
+        $wp_customize->add_setting( "{$prefix}_show", array(
+            'default'           => false,
+            'sanitize_callback' => 'rest_sanitize_boolean',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( "{$prefix}_show", array(
+            'label'       => sprintf( __( 'Single Product — Enable Extra Button #%d', 'goecom-tech' ), $idx ),
+            'description' => 1 === $idx ? __( 'Shows right below "Order Now" on single product pages (e.g. WhatsApp, Call, Messenger, or any custom link).', 'goecom-tech' ) : '',
+            'section'     => 'goecom_buttons',
+            'type'        => 'checkbox',
+        ) );
+
+        $wp_customize->add_setting( "{$prefix}_text", array(
+            'default'           => '',
+            'sanitize_callback' => 'sanitize_text_field',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( "{$prefix}_text", array(
+            'label'           => sprintf( __( 'Button #%d Label', 'goecom-tech' ), $idx ),
+            'section'         => 'goecom_buttons',
+            'type'            => 'text',
+            'input_attrs'     => array( 'placeholder' => $def['ph_text'] ),
+            'active_callback' => $is_enabled,
+        ) );
+
+        $wp_customize->add_setting( "{$prefix}_url", array(
+            'default'           => '',
+            'sanitize_callback' => 'goecom_sanitize_extra_btn_url',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( "{$prefix}_url", array(
+            'label'           => sprintf( __( 'Button #%d Link / URL', 'goecom-tech' ), $idx ),
+            'description'     => __( 'Supports https://, tel:, mailto:, wa.me/... and optional {product} {price} {url} placeholders.', 'goecom-tech' ),
+            'section'         => 'goecom_buttons',
+            'type'            => 'text',
+            'input_attrs'     => array( 'placeholder' => $def['ph_url'] ),
+            'active_callback' => $is_enabled,
+        ) );
+
+        $wp_customize->add_setting( "{$prefix}_icon", array(
+            'default'           => $def['icon'],
+            'sanitize_callback' => 'sanitize_key',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( "{$prefix}_icon", array(
+            'label'           => sprintf( __( 'Button #%d Icon', 'goecom-tech' ), $idx ),
+            'section'         => 'goecom_buttons',
+            'type'            => 'select',
+            'choices'         => $extra_icon_choices,
+            'active_callback' => $is_enabled,
+        ) );
+
+        $wp_customize->add_setting( "{$prefix}_custom_icon", array(
+            'default'           => '',
+            'sanitize_callback' => 'esc_url_raw',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, "{$prefix}_custom_icon", array(
+            'label'           => sprintf( __( 'Button #%d Custom Icon Image (Optional)', 'goecom-tech' ), $idx ),
+            'description'     => __( 'Upload your own icon (PNG/SVG/WebP) to override the preset icon.', 'goecom-tech' ),
+            'section'         => 'goecom_buttons',
+            'active_callback' => $is_enabled,
+        ) ) );
+
+        $wp_customize->add_setting( "{$prefix}_color_mode", array(
+            'default'           => 'official',
+            'sanitize_callback' => function( $v ) { return in_array( $v, array( 'official', 'custom', 'outline' ), true ) ? $v : 'official'; },
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( "{$prefix}_color_mode", array(
+            'label'           => sprintf( __( 'Button #%d Color Style', 'goecom-tech' ), $idx ),
+            'description'     => __( '"Official brand color" automatically uses WhatsApp green, Messenger blue, Call emerald, etc.', 'goecom-tech' ),
+            'section'         => 'goecom_buttons',
+            'type'            => 'select',
+            'choices'         => $extra_color_modes,
+            'active_callback' => $is_enabled,
+        ) );
+
+        $wp_customize->add_setting( "{$prefix}_bg", array(
+            'default'           => $def['bg'],
+            'sanitize_callback' => 'sanitize_hex_color',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, "{$prefix}_bg", array(
+            'label'           => sprintf( __( 'Button #%d Custom Color', 'goecom-tech' ), $idx ),
+            'section'         => 'goecom_buttons',
+            'active_callback' => $is_custom_color,
+        ) ) );
+
+        $wp_customize->add_setting( "{$prefix}_color", array(
+            'default'           => '#ffffff',
+            'sanitize_callback' => 'sanitize_hex_color',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, "{$prefix}_color", array(
+            'label'           => sprintf( __( 'Button #%d Text & Icon Color', 'goecom-tech' ), $idx ),
+            'section'         => 'goecom_buttons',
+            'active_callback' => $is_custom_color,
+        ) ) );
+
+        $wp_customize->add_setting( "{$prefix}_newtab", array(
+            'default'           => true,
+            'sanitize_callback' => 'rest_sanitize_boolean',
+            'transport'         => 'refresh',
+        ) );
+        $wp_customize->add_control( "{$prefix}_newtab", array(
+            'label'           => sprintf( __( 'Button #%d Open in new tab', 'goecom-tech' ), $idx ),
+            'section'         => 'goecom_buttons',
+            'type'            => 'checkbox',
+            'active_callback' => $is_enabled,
+        ) );
+    }
 }, 13 );
+
+function goecom_sanitize_extra_btn_url( $value ) {
+    $value = trim( (string) $value );
+    if ( '' === $value ) {
+        return '';
+    }
+    if ( preg_match( '/^wa\.me\//i', $value ) ) {
+        $value = 'https://' . $value;
+    }
+    return sanitize_text_field( $value );
+}
 
 /* ---------- Product Sale Badge ---------- */
 add_action( 'customize_register', function( $wp_customize ) {

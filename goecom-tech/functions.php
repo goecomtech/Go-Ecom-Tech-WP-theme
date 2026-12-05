@@ -7,7 +7,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'GOECOM_VERSION', '1.15.2' );
+define( 'GOECOM_VERSION', '1.15.3' );
 define( 'GOECOM_DIR', get_template_directory() );
 define( 'GOECOM_URI', get_template_directory_uri() );
 
