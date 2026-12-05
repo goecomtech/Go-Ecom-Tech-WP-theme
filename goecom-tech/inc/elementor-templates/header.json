@@ -1,0 +1,76 @@
+{
+  "version": "0.4",
+  "title": "GoEcom Tech — Header",
+  "type": "section",
+  "content": [
+    {
+      "id": "ge-h-sec-1",
+      "elType": "section",
+      "settings": {
+        "structure": "20",
+        "background_background": "classic",
+        "background_color": "#ffffff",
+        "padding": {"unit":"px","top":"14","right":"20","bottom":"14","left":"20","isLinked":false},
+        "border_border": "solid",
+        "border_width": {"unit":"px","top":"0","right":"0","bottom":"1","left":"0","isLinked":false},
+        "border_color": "#eef2f7",
+        "content_width": {"unit":"px","size":1240}
+      },
+      "elements": [
+        {
+          "id": "ge-h-col-1",
+          "elType": "column",
+          "settings": {"_column_size":33,"_inline_size":null,"content_position":"center"},
+          "elements": [
+            {
+              "id": "ge-h-logo",
+              "elType": "widget",
+              "widgetType": "theme-site-logo",
+              "settings": {"width":{"unit":"px","size":140}}
+            }
+          ]
+        },
+        {
+          "id": "ge-h-col-2",
+          "elType": "column",
+          "settings": {"_column_size":34,"_inline_size":null,"content_position":"center"},
+          "elements": [
+            {
+              "id": "ge-h-nav",
+              "elType": "widget",
+              "widgetType": "nav-menu",
+              "settings": {
+                "menu": "primary",
+                "align": "center",
+                "menu_typography_typography": "custom",
+                "menu_typography_font_size": {"unit":"px","size":15},
+                "menu_typography_font_weight": "600",
+                "color_menu_item": "#0f172a",
+                "color_menu_item_hover": "#3b82f6"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ge-h-col-3",
+          "elType": "column",
+          "settings": {"_column_size":33,"_inline_size":null,"content_position":"center","align":"right"},
+          "elements": [
+            {
+              "id": "ge-h-cart",
+              "elType": "widget",
+              "widgetType": "woocommerce-menu-cart",
+              "settings": {
+                "icon": "cart-medium",
+                "subtotal": "no",
+                "items_indicator": "bubble",
+                "align": "right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_settings": []
+}

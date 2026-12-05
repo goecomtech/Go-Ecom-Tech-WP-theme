@@ -1,0 +1,78 @@
+{
+  "version": "0.4",
+  "title": "GoEcom Tech — Footer",
+  "type": "section",
+  "content": [
+    {
+      "id": "ge-f-sec-1",
+      "elType": "section",
+      "settings": {
+        "structure": "44",
+        "background_background": "classic",
+        "background_color": "#0f172a",
+        "padding": {"unit":"px","top":"56","right":"20","bottom":"24","left":"20","isLinked":false},
+        "content_width": {"unit":"px","size":1240}
+      },
+      "elements": [
+        {
+          "id": "ge-f-col-1",
+          "elType": "column",
+          "settings": {"_column_size":25},
+          "elements": [
+            {"id":"ge-f-logo","elType":"widget","widgetType":"theme-site-logo","settings":{"width":{"unit":"px","size":140}}},
+            {"id":"ge-f-about","elType":"widget","widgetType":"text-editor","settings":{"editor":"<p style=\"color:#94a3b8;font-size:14px\">Bangladesh's premium tech &amp; gadget store. Trusted delivery nationwide.</p>"}}
+          ]
+        },
+        {
+          "id": "ge-f-col-2",
+          "elType": "column",
+          "settings": {"_column_size":25},
+          "elements": [
+            {"id":"ge-f-h2","elType":"widget","widgetType":"heading","settings":{"title":"Shop","header_size":"h4","title_color":"#ffffff","typography_typography":"custom","typography_font_size":{"unit":"px","size":16},"typography_font_weight":"700"}},
+            {"id":"ge-f-l2","elType":"widget","widgetType":"text-editor","settings":{"editor":"<ul style=\"list-style:none;padding:0;margin:0;color:#cbd5e1;font-size:14px;line-height:2\"><li><a style=\"color:#cbd5e1\" href=\"/shop/\">All Products</a></li><li><a style=\"color:#cbd5e1\" href=\"/shop/?category=phones\">Smartphones</a></li><li><a style=\"color:#cbd5e1\" href=\"/shop/?category=accessories\">Accessories</a></li><li><a style=\"color:#cbd5e1\" href=\"/shop/?category=audio\">Audio</a></li></ul>"}}
+          ]
+        },
+        {
+          "id": "ge-f-col-3",
+          "elType": "column",
+          "settings": {"_column_size":25},
+          "elements": [
+            {"id":"ge-f-h3","elType":"widget","widgetType":"heading","settings":{"title":"Support","header_size":"h4","title_color":"#ffffff","typography_typography":"custom","typography_font_size":{"unit":"px","size":16},"typography_font_weight":"700"}},
+            {"id":"ge-f-l3","elType":"widget","widgetType":"text-editor","settings":{"editor":"<ul style=\"list-style:none;padding:0;margin:0;color:#cbd5e1;font-size:14px;line-height:2\"><li><a style=\"color:#cbd5e1\" href=\"/contact/\">Contact Us</a></li><li><a style=\"color:#cbd5e1\" href=\"/track-order/\">Track Order</a></li><li><a style=\"color:#cbd5e1\" href=\"/refund-policy/\">Refund Policy</a></li><li><a style=\"color:#cbd5e1\" href=\"/faq/\">FAQ</a></li></ul>"}}
+          ]
+        },
+        {
+          "id": "ge-f-col-4",
+          "elType": "column",
+          "settings": {"_column_size":25},
+          "elements": [
+            {"id":"ge-f-h4","elType":"widget","widgetType":"heading","settings":{"title":"Newsletter","header_size":"h4","title_color":"#ffffff","typography_typography":"custom","typography_font_size":{"unit":"px","size":16},"typography_font_weight":"700"}},
+            {"id":"ge-f-news","elType":"widget","widgetType":"html","settings":{"html":"<form style=\"display:flex;gap:6px;margin-top:10px\"><input type=\"email\" placeholder=\"your@email.com\" style=\"flex:1;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff\"><button type=\"submit\" style=\"padding:10px 14px;border-radius:8px;border:0;background:#3b82f6;color:#fff;font-weight:600\">Join</button></form>"}},
+            {"id":"ge-f-soc","elType":"widget","widgetType":"social-icons","settings":{"social_icon_list":[{"_id":"a","social_icon":{"value":"fab fa-facebook","library":"fa-brands"},"link":{"url":"#"}},{"_id":"b","social_icon":{"value":"fab fa-instagram","library":"fa-brands"},"link":{"url":"#"}},{"_id":"c","social_icon":{"value":"fab fa-youtube","library":"fa-brands"},"link":{"url":"#"}},{"_id":"d","social_icon":{"value":"fab fa-whatsapp","library":"fa-brands"},"link":{"url":"#"}}],"icon_color":"custom","icon_primary_color":"#ffffff","icon_secondary_color":"#0f172a","shape":"rounded","icon_size":{"unit":"px","size":14}}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ge-f-sec-2",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#0b1320",
+        "padding": {"unit":"px","top":"16","right":"20","bottom":"16","left":"20","isLinked":false},
+        "content_width": {"unit":"px","size":1240}
+      },
+      "elements": [
+        {
+          "id":"ge-f-cp-col",
+          "elType":"column",
+          "settings":{"_column_size":100},
+          "elements":[
+            {"id":"ge-f-cp","elType":"widget","widgetType":"text-editor","settings":{"editor":"<p style=\"text-align:center;color:#94a3b8;font-size:13px;margin:0\">© 2025 GoEcom Tech. All rights reserved.</p>"}}
+          ]
+        }
+      ]
+    }
+  ],
+  "page_settings": []
+}

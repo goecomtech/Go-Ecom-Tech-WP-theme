@@ -1,0 +1,20 @@
+:root{--ge-primary:#0066FF;--ge-primary-600:#0052CC;--ge-navy:#0F172A;--ge-white:#fff;--ge-gray:#F1F5F9;--ge-silver:#CBD5E1;--ge-text:#0F172A;--ge-muted:#64748B;--ge-border:#E2E8F0;--ge-radius:14px;--ge-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.04);--ge-font-body:'Inter','Hind Siliguri',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--ge-font-head:'Poppins','Hind Siliguri',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--ge-font-body);font-size:15px;line-height:1.55;color:var(--ge-text);background:var(--ge-white);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ge-navy);text-decoration:none}
+a:hover{color:var(--ge-primary)}
+h1,h2,h3,h4{font-family:var(--ge-font-head);color:var(--ge-navy);margin:0 0 .5em;line-height:1.2}
+.ge-container{width:100%;max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.ge-container{padding:0 24px}}
+.screen-reader-text{position:absolute!important;clip:rect(1px,1px,1px,1px);width:1px;height:1px;overflow:hidden}
+.ge-header{position:sticky;top:0;z-index:50;background:var(--ge-white);border-bottom:1px solid var(--ge-border)}
+.ge-header--mobile{display:none}
+@media(max-width:767px){.ge-header--desktop{display:none}.ge-header--mobile{display:block}}
+.ge-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#eaf2ff 0%,#f4f8ff 50%,#dbe7ff 100%);color:#0a1f44;padding:40px 0}
+.ge-hero__title{font-family:var(--ge-font-head,inherit);font-size:clamp(30px,5.2vw,60px);color:#0a1f44;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.ge-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-family:var(--ge-font-head);border:none;cursor:pointer;transition:background .15s ease,transform .12s ease;text-decoration:none;font-size:15px;line-height:1}
+.ge-btn-primary{background:var(--ge-primary);color:#fff}
+.ge-btn-primary:hover{background:var(--ge-primary-600);color:#fff}
+.ge-btn-lg{padding:14px 26px;font-size:16px}

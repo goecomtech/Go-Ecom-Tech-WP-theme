@@ -1,0 +1,31 @@
+/* mobile-only refinements */
+@media(max-width:767px){
+    .ge-section__head h2{font-size:20px}
+    .ge-card-body{padding:10px;gap:6px}
+    .ge-card-title,.woocommerce-loop-product__title{font-size:13px;min-height:34px}
+    .price{font-size:14px}
+    .ge-btn{padding:10px 16px;font-size:14px}
+    .ge-add-to-cart,ul.products .button{padding:10px 12px;font-size:13px}
+    .ge-search{display:none}
+    .ge-hero__media img{width:100%;height:auto}
+    .woocommerce-Tabs-panel,.woocommerce div.product .woocommerce-tabs .panel{font-size:14.5px}
+}
+
+/* === v1.8.1: Reviews mobile carousel (auto-sliding) === */
+@media (max-width: 767px) {
+  .ge-reviews__grid {
+    display: flex !important;
+    grid-template-columns: none !important;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 12px;
+    scrollbar-width: none;
+  }
+  .ge-reviews__grid::-webkit-scrollbar { display: none; }
+  .ge-reviews__grid > .ge-review {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+}

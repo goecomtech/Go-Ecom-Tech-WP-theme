@@ -1,0 +1,13 @@
+/* GoEcom Tech — Elementor editor preview tweaks */
+.elementor-editor-active .goecom-hero,
+.elementor-editor-active .goecom-cat-grid,
+.elementor-editor-active .goecom-flash,
+.elementor-editor-active .goecom-promos,
+.elementor-editor-active .goecom-reviews {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+.elementor-widget-goecom-hero,
+.elementor-widget-goecom-product-grid,
+.elementor-widget-goecom-flash-sale {
+    color: #0F172A;
+}
